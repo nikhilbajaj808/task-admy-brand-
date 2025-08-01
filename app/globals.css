@@ -1,0 +1,86 @@
+/* ===== Tailwind Base ===== */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Animated Gradient Border ===== */
+@keyframes borderMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-border {
+  background-image: linear-gradient(270deg, #a855f7, #ec4899, #f43f5e);
+  background-size: 200% 200%;
+  animation: borderMove 3s linear infinite;
+  border-width: 2px;
+  border-style: solid;
+  border-color: transparent;
+  border-radius: 1rem;
+}
+
+/* ===== 3D Flip & Hover Styles ===== */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* ===== Underline Animation Utility (Always Visible Gradient + Hover Effect) ===== */
+@keyframes gradient-slide {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.underline-animate {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.25rem;
+  transition: all 0.3s ease;
+}
+
+.underline-animate::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #a78bfa, #ec4899, #a78bfa);
+  background-size: 200% 100%;
+  animation: gradient-slide 3s linear infinite;
+  border-radius: 9999px;
+  transition: height 0.3s ease;
+}
+
+.underline-animate:hover::after {
+  height: 6px;
+}
+
+/* ===== Fix line breaking in titles like "Powerful Features" ===== */
+.word-wrap-fix {
+  word-break: keep-all;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
